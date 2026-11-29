@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "training": {
+    "source_profiles": 181,
+    "eligible_profiles": 71,
+    "eligible_drug_polymer_groups": 20,
+    "future_rows": 1807,
+    "exclusion_reasons": {
+      "fewer_than_3_early_observed_times": 110
+    },
+    "shot_coverage": {
+      "third_shot_day_min": 0.107647038618747,
+      "third_shot_day_median": 0.899105106158975,
+      "third_shot_day_max": 1.0
+    }
+  },
+  "dataset_sha256": "11e53a2196b88808e6bdbcf7e137524cf362706539f97e588e38baecf0bf86d2",
+  "experiment_sha256": "7dff44f942dc7100642d539267bf2ef151c1d692ddfb96c8cfdf7bc75f92febe",
+  "model_sha256": {
+    "zero_shot": "5e91493936fc47fa2993a772c290f4d70b280c081fd8745a9ce1ed1bb9fbe572",
+    "delta_three": "953c3fe0ce18be17821a944e1a9308727d42d3a97fcb020f6897af1b0eb9ce26"
+  },
+  "seed": 71,
+  "model_parameters": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 0.9,
+    "importance_type": "split",
+    "learning_rate": 0.035,
+    "max_depth": 5,
+    "min_child_samples": 12,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 440,
+    "n_jobs": 1,
+    "num_leaves": 15,
+    "objective": "regression_l1",
+    "random_state": 71,
+    "reg_alpha": 0.1,
+    "reg_lambda": 4.0,
+    "subsample": 0.85,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 1,
+    "verbosity": -1
+  },
+  "development_cv": {
+    "group5": {
+      "zero_shot": {
+        "mean_outer_mae": 0.15254058383491162,
+        "std_outer_mae": 0.0241684500206354,
+        "mean_profile_macro_mae": 0.18488493062667238
+      },
+      "delta_three": {
+        "mean_outer_mae": 0.12975246871369875,
+        "std_outer_mae": 0.03154735191645207,
+        "mean_profile_macro_mae": 0.13762414788704666
+      },
+      "nested_selected": {
+        "mean_outer_mae": 0.12975246871369875,
+        "std_outer_mae": 0.03154735191645207,
+        "mean_profile_macro_mae": 0.13762414788704666
+      }
+    },
+    "repeat10": {
+      "zero_shot": {
+        "mean_outer_mae": 0.1819182249744849,
+        "std_outer_mae": 0.021444197657991357,
+        "mean_profile_macro_mae": 0.21986414339408128
+      },
+      "delta_three": {
+        "mean_outer_mae": 0.14350564235388102,
+        "std_outer_mae": 0.018686210713385294,
+        "mean_profile_macro_mae": 0.14785071605050387
+      },
+      "nested_selected": {
+        "mean_outer_mae": 0.14531929958018272,
+        "std_outer_mae": 0.0193915307996473,
+        "mean_profile_macro_mae": 0.1485381591848832
+      }
+    }
+  },
+  "descriptor_ranges": {
+    "LA/GA": [
+      0.0,
+      3.0
+    ],
+    "Polymer_MW": [
+      9500.0,
+      108000.0
+    ],
+    "CL Ratio": [
+      0.0,
+      0.18
+    ],
+    "Drug_Tm": [
+      68.5,
+      312.5
+    ],
+    "Drug_Pka": [
+      4.85,
+      16.11
+    ],
+    "Initial D/M ratio": [
+      0.02,
+      2.5
+    ],
+    "DLC": [
+      0.01032,
+      0.619
+    ],
+    "SA-V": [
+      2.4848,
+      10186.75721561969
+    ],
+    "SE": [
+      0.0,
+      1.0
+    ],
+    "Drug_Mw": [
+      130.078,
+      853.9179999999998
+    ],
+    "Drug_TPSA": [
+      32.34,
+      221.29
+    ],
+    "Drug_NHA": [
+      2.0,
+      15.0
+    ],
+    "Drug_LogP": [
+      -1.0293,
+      4.405900000000004
+    ]
+  },
+  "descriptor_medians": {
+    "LA/GA": 0.0,
+    "Polymer_MW": 32000.0,
+    "CL Ratio": 0.07,
+    "Drug_Tm": 216.5,
+    "Drug_Pka": 10.36,
+    "Initial D/M ratio": 0.8333333333333334,
+    "DLC": 0.2169753086419753,
+    "SA-V": 2.888888888888889,
+    "SE": 0.5,
+    "Drug_Mw": 532.6490000000005,
+    "Drug_TPSA": 194.36,
+    "Drug_NHA": 9.0,
+    "Drug_LogP": 3.735700000000002
+  },
+  "time_support_days": [
+    1.00873587433164,
+    190.0
+  ],
+  "shot_time_ranges": {
+    "t1": [
+      0.00478607293450916,
+      0.441467
+    ],
+    "t2": [
+      0.0316002793647889,
+      0.881336
+    ],
+    "t3": [
+      0.107647038618747,
+      1.0
+    ]
+  },
+  "versions": {
+    "python": "3.9.25",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "lightgbm": "4.3.0",
+    "scikit-learn": "1.4.2"
+  },
+  "implementation_checks": {
+    "profiles_checked": 71,
+    "rows_checked": 1807,
+    "max_feature_difference": 0.0,
+    "max_prediction_difference": 0.0,
+    "independent_validation": false
+  }
+}
