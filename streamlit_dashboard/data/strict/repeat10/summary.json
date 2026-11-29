@@ -1,0 +1,67 @@
+{
+  "protocol": "Bannigan only: 3 earliest distinct observed positive-time shots <=day1; score Time>1",
+  "evaluation_mode": "repeat10",
+  "outer_folds": 10,
+  "inner_group_folds": 3,
+  "metrics": {
+    "zero_shot": {
+      "mean_outer_mae": 0.1819182249744849,
+      "std_outer_mae": 0.021444197657991357,
+      "mean_profile_macro_mae": 0.21986414339408128
+    },
+    "persistence": {
+      "mean_outer_mae": 0.3593809929873555,
+      "std_outer_mae": 0.06988063783785924,
+      "mean_profile_macro_mae": 0.359132570489011
+    },
+    "kinetic": {
+      "mean_outer_mae": 0.25381055657003954,
+      "std_outer_mae": 0.044461301062785195,
+      "mean_profile_macro_mae": 0.25642889050794676
+    },
+    "direct_three": {
+      "mean_outer_mae": 0.15529345625159546,
+      "std_outer_mae": 0.023351748312107325,
+      "mean_profile_macro_mae": 0.15691649920523407
+    },
+    "delta_three": {
+      "mean_outer_mae": 0.14350564235388102,
+      "std_outer_mae": 0.018686210713385294,
+      "mean_profile_macro_mae": 0.14785071605050387
+    },
+    "kinetic_residual": {
+      "mean_outer_mae": 0.14444808357554664,
+      "std_outer_mae": 0.022333225404708643,
+      "mean_profile_macro_mae": 0.14212172867525258
+    },
+    "nested_selected": {
+      "mean_outer_mae": 0.14531929958018272,
+      "std_outer_mae": 0.0193915307996473,
+      "mean_profile_macro_mae": 0.1485381591848832
+    }
+  },
+  "nested_selected_choices": [
+    "kinetic_residual",
+    "delta_three",
+    "delta_three",
+    "delta_three",
+    "delta_three",
+    "delta_three",
+    "delta_three",
+    "delta_three",
+    "delta_three",
+    "delta_three"
+  ],
+  "score_definition": "unweighted mean of fold MAEs; report profile macro MAE additionally",
+  "target_mae": 0.11,
+  "target_met_nested_selected": false,
+  "warnings": [
+    "Retrospective development CV, NOT independent external validation.",
+    "Zero-shot baseline may require lab-measured descriptors (DLC, SA-V etc); not pre-laboratory zero-shot.",
+    "Early shots are strictly observed at irregular times; paper-derived fixed-time T= values ignored.",
+    "Do not compare these MAEs directly to author fixed-time 0.12860 or 0.11409.",
+    "Research-target selection history may bias perceived success; confirm independently.",
+    "Monotone anchored reconstruction may penalize experimental curves with downward noise.",
+    "Repeated 10 split test groups overlap; do not pool rows as independent."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "source_profiles": 181,
+  "eligible_profiles": 71,
+  "eligible_drug_polymer_groups": 20,
+  "future_rows": 1807,
+  "exclusion_reasons": {
+    "fewer_than_3_early_observed_times": 110
+  },
+  "shot_coverage": {
+    "third_shot_day_min": 0.107647038618747,
+    "third_shot_day_median": 0.899105106158975,
+    "third_shot_day_max": 1.0
+  },
+  "input_sha256": "11e53a2196b88808e6bdbcf7e137524cf362706539f97e588e38baecf0bf86d2",
+  "read_only_reference": true,
+  "strict_three_observed_shots": true,
+  "paper_columns_used": false,
+  "descriptor_count": 13,
+  "eligible_target_window": "Time > 1 day"
+}
