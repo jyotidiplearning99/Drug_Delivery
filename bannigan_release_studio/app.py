@@ -1,4 +1,5 @@
 import json
+import hmac
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -6,10 +7,52 @@ import plotly.graph_objects as go
 import streamlit as st
 from inference import DESCRIPTORS, load_bundle, canonical_grid, build_frame, predict
 
-st.set_page_config(page_title='PLGA Release Studio | Bannigan V2',page_icon='🧪',layout='wide')
+st.set_page_config(page_title='PLGA Release Studio | RAPID V2',page_icon='🧪',layout='wide')
+
+def require_access():
+    try:
+        password = st.secrets["app_password"]
+    except Exception:
+        password = None
+
+    if not isinstance(password, str) or not password.strip():
+        st.error("Access password is not configured.")
+        st.stop()
+
+    if st.session_state.get("rapid_authenticated", False):
+        if st.sidebar.button("Log out"):
+            st.session_state.clear()
+            st.rerun()
+        return
+
+    st.title("🧪 PLGA Release Studio — RAPID V2")
+    st.caption("Restricted research access")
+
+    with st.form("rapid_login", clear_on_submit=True):
+        entered = st.text_input(
+            "Access password", type="password"
+        )
+        submitted = st.form_submit_button(
+            "Unlock application", type="primary"
+        )
+
+    if submitted:
+        if hmac.compare_digest(
+            entered.encode("utf-8"),
+            password.encode("utf-8")
+        ):
+            st.session_state["rapid_authenticated"] = True
+            st.rerun()
+        else:
+            st.error("Incorrect password.")
+
+    st.stop()
+
+require_access()
+
 @st.cache_resource
 def load(): return load_bundle(Path(__file__).resolve().parent/'models')
-st.title('🧪 PLGA Release Studio — Bannigan V2')
+st.title('🧪 PLGA Release Studio — RAPID V2')
 st.caption('Frozen LightGBM research preview · strictly observed three-shot · prediction after day 1')
 st.warning('Research prototype. Not externally validated. Not for treatment, manufacturing release, or regulatory decisions.')
 try: models,meta=load()
@@ -71,8 +114,8 @@ if record:
     col=curve.columns[-1]; cols=st.columns(3)
     for c,day in zip(cols,[7,14,30]):
         hit=curve.loc[np.isclose(curve.Time_days,day,rtol=0,atol=1e-9),col]; c.metric(f'Day {day}','Outside support' if hit.empty else f'{hit.iloc[0]:.1f}%')
-    st.download_button('Download predicted curve CSV',curve.to_csv(index=False),file_name='bannigan_v2_curve.csv',mime='text/csv')
-    st.download_button('Download input and provenance JSON',json.dumps({'descriptors_source_scale':values,'shots_days_fraction':obs,'model_sha256':meta['model_sha256'],'dataset_sha256':meta['dataset_sha256'],'time_grid_days':curve.Time_days.tolist(),'warning':'Research only; not independently validated'},indent=2),file_name='bannigan_v2_inputs.json',mime='application/json')
+    st.download_button('Download predicted curve CSV',curve.to_csv(index=False),file_name='rapid_v2_curve.csv',mime='text/csv')
+    st.download_button('Download input and provenance JSON',json.dumps({'descriptors_source_scale':values,'shots_days_fraction':obs,'model_sha256':meta['model_sha256'],'dataset_sha256':meta['dataset_sha256'],'time_grid_days':curve.Time_days.tolist(),'warning':'Research only; not independently validated'},indent=2),file_name='rapid_v2_inputs.json',mime='application/json')
 else: st.info('Enter formulation inputs and select Predict release curve.')
 with st.expander('Important interpretation and limitations'):
     st.write('Only 71 of 181 source formulations qualified for the early-observation protocol. Zero-shot uses this same subset and may require laboratory-derived descriptors. A numerical result is not proof of chemical feasibility. Within-range values do not establish joint distribution support. Three-shot uses measured observations, not the source fixed-time derived T columns. No calibrated uncertainty interval or independent external validation is available. Monotonicity is a mathematical constraint, not evidence of correct kinetics. The 0.11 MAE target was not met. No direct MAE comparison to the original author fixed-time results or Bao model is justified.')
